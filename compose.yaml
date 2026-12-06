@@ -1,0 +1,27 @@
+services:
+  chat:
+    build: .
+    image: chat-server
+    ports:
+      - "6967:6967"
+    volumes:
+      - type: bind
+        source: ./server/students.csv
+        target: /app/students.csv
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 100
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

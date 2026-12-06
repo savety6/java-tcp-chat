@@ -1,0 +1,6 @@
+# name,code
+# Copy this file to students.csv and fill in the real students.
+# code = the last digits of the faculty number, must be unique
+Ivan,1234
+Maria,5678
+Georgi,9012
